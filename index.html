@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>极简留言板</title>
+  <!-- 引入 Waline 核心样式 -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/@waline/client@v2/dist/waline.css"
+  >
+  <!-- 引入 Tailwind CSS 用于快速实现响应式和美观样式 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 自定义配置 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .waline-container {
+        max-width: 800px;
+      }
+      @media (max-width: 640px) {
+        .waline-container {
+          max-width: 100%;
+          padding: 0 15px;
+        }
+      }
+    }
+  </style>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#f3f4f6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-50 min-h-screen font-sans">
+  <!-- 页面头部 -->
+  <header class="bg-white shadow-sm py-6 mb-8">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-2xl font-bold text-gray-800 text-center">极简留言板</h1>
+    </div>
+  </header>
+
+  <!-- 主要内容区 -->
+  <main class="container mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+    <div class="waline-container mx-auto bg-white rounded-lg shadow-sm p-6">
+      <!-- Waline 留言板容器 -->
+      <div id="waline"></div>
+    </div>
+  </main>
+
+  <!-- 页面底部 -->
+  <footer class="bg-white py-4 mt-auto">
+    <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+      © 2026 极简留言板 | 基于 Waline 构建
+    </div>
+  </footer>
+
+  <!-- 引入 Waline 核心脚本 -->
+  <script type="module">
+    import { init } from 'https://unpkg.com/@waline/client@v2/dist/waline.mjs';
+    
+    // 初始化 Waline
+    init({
+      // 替换为你的 Waline 服务端地址（必须）
+      // 参考：https://waline.js.org/guide/get-started.html
+      serverURL: 'https://your-waline-server.example.com',
+      
+      // 绑定到指定元素
+      el: '#waline',
+      
+      // 页面路径，用于区分不同页面的评论
+      path: '/',
+      
+      // 关闭登录功能，只保留昵称输入
+      login: false,
+      
+      // 自定义显示的输入项，只保留昵称和内容
+      requiredMeta: ['nick'],
+      meta: ['nick'],
+      
+      // 关闭验证码（根据你的需求选择）
+      captcha: false,
+      
+      // 关闭表情功能（极简风格）
+      emoji: false,
+      
+      // 关闭图片上传
+      uploadImage: false,
+      
+      // 关闭预览功能
+      preview: false,
+      
+      // 自定义提示文字
+      placeholder: '留下你的想法吧...',
+      
+      // 分页配置
+      pageSize: 10,
+      
+      // 自定义提交按钮文字
+      submit: '发送留言',
+      
+      // 本地化配置
+      locale: {
+        nick: '昵称',
+        placeholder: '请输入留言内容...',
+        empty: '暂无留言，快来第一条吧！',
+        send: '发送',
+        reply: '回复',
+        cancel: '取消',
+        more: '加载更多',
+        preview: '预览',
+        emoji: '表情',
+        comment: '留言',
+        comments: '留言',
+      }
+    });
+  </script>
+</body>
+</html>
